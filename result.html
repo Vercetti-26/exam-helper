@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>Exam Assistant</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./renderer.js" defer></script>
+</head>
+<body>
+  <main class="answer-panel" aria-label="Answer">
+    <header class="app-header">
+      <span class="drag-handle" aria-hidden="true"></span>
+      <button id="analyze" class="primary" type="button" aria-label="Analyze screen">Analyze <kbd data-key="A">⌘⌥A</kbd></button>
+      <button id="subjects" class="secondary" type="button" aria-pressed="false">Subjects <kbd data-key="O">⌘⌥O</kbd></button>
+      <button id="toggle-answer" class="secondary" type="button">Hide <kbd data-key="S">⌘⌥S</kbd></button>
+    </header>
+    <section id="result" aria-label="Answer for the active subject">
+      <pre id="answer" class="placeholder" aria-live="polite" tabindex="0">Analyze the screen to get an answer.</pre>
+    </section>
+  </main>
+</body>
+</html>

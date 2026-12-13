@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>Exam Assistant</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./renderer.js" defer></script>
+</head>
+<body>
+  <main aria-label="Subject settings">
+    <header class="app-header">
+      <span class="drag-handle" aria-hidden="true"></span>
+      <button id="toggle-answer" class="secondary" type="button" aria-pressed="false">Answer <kbd data-key="S">⌘⌥S</kbd></button>
+      <button id="subjects" class="secondary" type="button">Hide <kbd data-key="O">⌘⌥O</kbd></button>
+    </header>
+
+    <div class="subject-picker">
+      <label for="subject">Active subject</label>
+      <div class="select-row">
+        <div class="subject-select">
+          <select id="subject"></select>
+          <span aria-hidden="true">▾</span>
+        </div>
+        <span id="type" class="subject-type">MCQ</span>
+      </div>
+    </div>
+
+    <form id="settings" autocomplete="off">
+      <label for="label">Subject name</label>
+      <input id="label" type="text" maxlength="32" required>
+      <label for="key">Gemini API key</label>
+      <input id="key" type="password" maxlength="500" spellcheck="false" autocomplete="new-password">
+      <label class="key-scope">
+        <input id="use-key-for-all" type="checkbox" disabled>
+        <span class="check-mark" aria-hidden="true"></span>
+        Use this key for all subjects
+      </label>
+      <div class="form-actions">
+        <button id="clear-key" class="quiet" type="button">Remove key</button>
+        <button class="secondary" type="submit">Save subject</button>
+      </div>
+    </form>
+
+    <p id="status" role="status"></p>
+    <footer class="window-actions">
+      <button id="analyze" class="primary" type="button">Analyze screen <kbd data-key="A">⌘⌥A</kbd></button>
+      <button id="quit" class="secondary" type="button">Quit <kbd data-key="Q">⌘⌥Q</kbd></button>
+    </footer>
+  </main>
+</body>
+</html>
